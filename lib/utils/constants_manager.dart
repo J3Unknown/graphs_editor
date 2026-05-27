@@ -1,0 +1,10 @@
+class ConstantsManager {
+
+}
+
+enum EdgeDirection{
+  none,
+  forward,
+  backward,
+  both
+}
