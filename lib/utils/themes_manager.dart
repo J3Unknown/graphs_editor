@@ -5,18 +5,68 @@ ThemeData lightTheme() => ThemeData(
   scaffoldBackgroundColor: ColorsManager.lightThemeBase,
   appBarTheme: AppBarTheme(
     backgroundColor: ColorsManager.white,
-  )
+    elevation: 0.5,
+    scrolledUnderElevation: 0,
+    surfaceTintColor: ColorsManager.transparent,
+    shadowColor: ColorsManager.navy,
+  ),
+  pageTransitionsTheme: const PageTransitionsTheme(
+    builders: {
+      TargetPlatform.android: CupertinoPageTransitionsBuilder(),
+      TargetPlatform.iOS: CupertinoPageTransitionsBuilder(),
+      TargetPlatform.windows: CupertinoPageTransitionsBuilder(),
+      TargetPlatform.macOS: CupertinoPageTransitionsBuilder(),
+    },
+  ),
 );
 
 ThemeData darkTheme() => ThemeData(
+  primaryColor: ColorsManager.darkThemeAccent,
   scaffoldBackgroundColor: ColorsManager.darkThemeBase,
   appBarTheme: AppBarTheme(
     backgroundColor: ColorsManager.darkThemeSurface,
+    elevation: 0.5,
+    scrolledUnderElevation: 0,
+    surfaceTintColor: ColorsManager.transparent,
+    shadowColor: ColorsManager.grey,
   ),
   floatingActionButtonTheme: FloatingActionButtonThemeData(
     shape: CircleBorder(),
     backgroundColor: ColorsManager.darkThemeAccent,
     foregroundColor: ColorsManager.white,
+  ),
+  bottomSheetTheme: BottomSheetThemeData(
+    backgroundColor: ColorsManager.darkThemeSurface,
+    dragHandleColor: ColorsManager.white,
+    showDragHandle: true,
+  ),
+  iconTheme: IconThemeData(
+    color: ColorsManager.white
+  ),
+  cardTheme: CardThemeData(
+    color: ColorsManager.darkThemeSurface,
+    shape: RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(16),
+      side: BorderSide(
+        color: ColorsManager.grey.withAlpha(70)
+      )
+    )
+  ),
+  elevatedButtonTheme: ElevatedButtonThemeData(
+    style: ElevatedButton.styleFrom(
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+      backgroundColor: ColorsManager.darkThemeAccent,
+      foregroundColor: ColorsManager.white,
+      textStyle: TextStyle(fontSize: 24)
+    )
+  ),
+  pageTransitionsTheme: const PageTransitionsTheme(
+    builders: {
+      TargetPlatform.android: CupertinoPageTransitionsBuilder(),
+      TargetPlatform.iOS: CupertinoPageTransitionsBuilder(),
+      TargetPlatform.windows: CupertinoPageTransitionsBuilder(),
+      TargetPlatform.macOS: CupertinoPageTransitionsBuilder(),
+    },
   ),
   textTheme: TextTheme(
     bodyLarge: TextStyle(color: ColorsManager.white),
