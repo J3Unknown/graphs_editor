@@ -8,3 +8,8 @@ enum EdgeDirection{
   backward,
   both
 }
+
+enum ActionType{
+  node,
+  edge
+}

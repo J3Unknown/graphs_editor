@@ -1,4 +1,5 @@
 import 'dart:math';
+import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:graphs_editor/data/models/graph/edge.dart';
@@ -51,11 +52,15 @@ class GraphPainter extends CustomPainter{
 
     for(Node node in graph.nodes){
       nodePaint = Paint()..color = node.nodeColor..strokeWidth = 2;
+      if(node.isSelected){
+        Paint shadowPainter = Paint()..color = node.nodeColor..strokeWidth = 2..imageFilter=ImageFilter.blur(sigmaX: 10, sigmaY: 10);
+        canvas.drawCircle(node.offset, node.radius + 2, shadowPainter);
+      }
       canvas.drawCircle(node.offset, node.radius, nodePaint);
       if(node.text != null){
         nodeTextPainter = TextPainter(
           text: TextSpan(text: node.text, style: node.textStyle?? TextStyle(
-            color: ColorsManager.blue,
+            color:node.textCentered? ColorsManager.white:ColorsManager.blue,
             fontSize: 18
           )),
           textDirection: TextDirection.ltr
@@ -63,7 +68,7 @@ class GraphPainter extends CustomPainter{
         nodeTextPainter.layout();
         final offset = Offset(
           node.offset.dx - nodeTextPainter.width / 2,
-          node.offset.dy + node.radius + 8,
+          node.textCentered? node.offset.dy - node.radius/ 2 : node.offset.dy + node.radius + 8,
         );
 
         nodeTextPainter.paint(canvas, offset);
