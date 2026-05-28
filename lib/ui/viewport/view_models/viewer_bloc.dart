@@ -12,14 +12,14 @@ import 'package:graphs_editor/utils/constants_manager.dart';
 class ViewerBloc extends Cubit<ViewerStates>{
   ViewerBloc() : super(ViewerInitState());
 
-  static ViewerBloc get(context) => BlocProvider.of(context);
+  static ViewerBloc get(BuildContext context) => BlocProvider.of(context);
 
   static final List<Node> nodes = [
     Node(Offset(100, 200), text: 'A', textCentered: true),
     Node(Offset(300, 300), text: 'B', textCentered: true),
-    Node(Offset(200, 500), text: 'C',),
-    Node(Offset(350, 450), text: 'D',),
-    Node(Offset(250, 200), text: 'E',),
+    Node(Offset(200, 500), text: 'C', textCentered: true),
+    Node(Offset(350, 450), text: 'D', textCentered: true),
+    Node(Offset(250, 200), text: 'E', textCentered: true),
   ];
 
   static final List<Edge> edges = [
