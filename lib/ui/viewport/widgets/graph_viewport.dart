@@ -30,7 +30,7 @@ class _GraphViewportState extends State<GraphViewport> {
         behavior: HitTestBehavior.opaque,
         onTapUp: (TapUpDetails details){
           final worldPosition = toWorld(details.globalPosition);
-          bloc.selectNode(worldPosition);
+          bloc.handleSelection(worldPosition);
           if(bloc.selectedNode != null){
             dragOffset = bloc.selectedNode!.offset - worldPosition;
           }
@@ -42,7 +42,7 @@ class _GraphViewportState extends State<GraphViewport> {
           setState(() {});
         },
         child: InteractiveViewer(
-          boundaryMargin: EdgeInsets.all(double.infinity),
+          boundaryMargin: EdgeInsets.all(1000),
           transformationController: transformationController,
           constrained: false,
           maxScale: 5,
@@ -57,7 +57,8 @@ class _GraphViewportState extends State<GraphViewport> {
   }
 
   Offset toWorld(Offset globalPosition) {
-  final renderBox = context.findRenderObject() as RenderBox;
+  final renderBox = context.findRenderObject() as RenderBox?;
+  if(renderBox == null) return globalPosition;
 
   final localPosition = renderBox.globalToLocal(globalPosition);
 

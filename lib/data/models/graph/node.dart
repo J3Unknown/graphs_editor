@@ -6,9 +6,9 @@ class Node {
   static const _uuid = Uuid();
 
   late final String id;
+  bool isSelected;
   Offset offset;
   double radius;
-  bool isSelected;
   Color nodeColor;
   String? text;
   bool textCentered;

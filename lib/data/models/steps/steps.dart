@@ -1,8 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:graphs_editor/data/models/actions/actions_enums.dart';
 
 class Steps {
   List<Actions> actions;
-  Duration duration;
 
-  Steps({this.actions = const [], this.duration = const Duration(milliseconds: 500)});
+  Steps({this.actions = const []});
 }

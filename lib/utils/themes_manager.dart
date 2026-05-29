@@ -27,8 +27,13 @@ ThemeData darkTheme() => ThemeData(
     backgroundColor: ColorsManager.darkThemeSurface,
     elevation: 0.5,
     scrolledUnderElevation: 0,
+    foregroundColor: ColorsManager.white,
     surfaceTintColor: ColorsManager.transparent,
     shadowColor: ColorsManager.grey,
+  ),
+  dialogTheme: DialogThemeData(
+    backgroundColor: ColorsManager.darkThemeSurface,
+    alignment: .center,
   ),
   floatingActionButtonTheme: FloatingActionButtonThemeData(
     shape: CircleBorder(),
@@ -46,7 +51,7 @@ ThemeData darkTheme() => ThemeData(
   cardTheme: CardThemeData(
     color: ColorsManager.darkThemeSurface,
     shape: RoundedRectangleBorder(
-      borderRadius: BorderRadius.circular(16),
+      borderRadius: .circular(16),
       side: BorderSide(
         color: ColorsManager.grey.withAlpha(70)
       )
@@ -54,7 +59,7 @@ ThemeData darkTheme() => ThemeData(
   ),
   elevatedButtonTheme: ElevatedButtonThemeData(
     style: ElevatedButton.styleFrom(
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+      shape: RoundedRectangleBorder(borderRadius: .circular(16)),
       backgroundColor: ColorsManager.darkThemeAccent,
       foregroundColor: ColorsManager.white,
       textStyle: TextStyle(fontSize: 24)

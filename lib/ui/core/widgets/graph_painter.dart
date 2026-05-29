@@ -10,7 +10,7 @@ import 'package:graphs_editor/utils/constants_manager.dart';
 
 class GraphPainter extends CustomPainter{
   GraphPainter(this.graph );
-  final Graph graph;
+  final Graph? graph;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -18,9 +18,13 @@ class GraphPainter extends CustomPainter{
     Paint nodePaint;
     TextPainter nodeTextPainter;
     TextPainter edgeTextPainter;
-
-    for(Edge edge in graph.edges){
+    if(graph == null) return;
+    for(Edge edge in graph!.edges){
       edgePaint = Paint()..color = edge.color..strokeWidth = 2;
+      if(edge.isSelected){
+        Paint edgeShadowPainter = Paint()..color = edge.color..strokeWidth=4..imageFilter = ImageFilter.blur(sigmaX: 10, sigmaY: 10);
+        drawEdge(canvas, edge, edgeShadowPainter);
+      }
       drawEdge(canvas, edge, edgePaint);
       if(edge.text != null){
         edgeTextPainter = TextPainter(
@@ -50,7 +54,7 @@ class GraphPainter extends CustomPainter{
       }
     }
 
-    for(Node node in graph.nodes){
+    for(Node node in graph!.nodes){
       nodePaint = Paint()..color = node.nodeColor..strokeWidth = 2;
       if(node.isSelected){
         Paint shadowPainter = Paint()..color = node.nodeColor..strokeWidth = 2..imageFilter=ImageFilter.blur(sigmaX: 10, sigmaY: 10);

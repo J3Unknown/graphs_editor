@@ -43,6 +43,7 @@ dependencies:
   path_provider: ^2.1.5
   font_awesome_flutter: ^11.0.0
   flutter_svg: ^2.3.0
+  build_runner: ^2.15.0
 
 dev_dependencies:
   flutter_test:
