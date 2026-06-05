@@ -8,7 +8,8 @@ class DefaultTextField extends StatelessWidget {
     this.validator,
     this.title,
     this.hint,
-    this.prefixIcon
+    this.prefixIcon,
+    this.onChanged
   });
 
   final TextEditingController controller;
@@ -16,6 +17,7 @@ class DefaultTextField extends StatelessWidget {
   final String? title;
   final String? hint;
   final IconData? prefixIcon;
+  final void Function(String?)? onChanged;
 
   @override
   Widget build(BuildContext context) {
@@ -27,6 +29,7 @@ class DefaultTextField extends StatelessWidget {
         TextFormField(
           controller: controller,
           validator: validator,
+          onChanged: onChanged,
           decoration: InputDecoration(
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(16),

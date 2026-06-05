@@ -4,8 +4,8 @@ import 'dart:developer' as dev;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:graphs_editor/data/models/graph/edge.dart';
-import 'package:graphs_editor/data/models/graph/graph.dart';
 import 'package:graphs_editor/data/models/graph/node.dart';
+import 'package:graphs_editor/data/repositories/project_repo.dart';
 import 'package:graphs_editor/ui/viewport/view_models/viewer_states.dart';
 
 class ViewerBloc extends Cubit<ViewerStates>{
@@ -13,15 +13,13 @@ class ViewerBloc extends Cubit<ViewerStates>{
 
   static ViewerBloc get(BuildContext context) => BlocProvider.of(context);
 
-  Graph? graph;
-
   Node? selectedNode;
   Edge? selectedEdge;
   
   void selectNode(Offset pos){
-    if(graph == null)return;
+    if(ProjectRepo.project.graph == null)return;
     deselectNode();
-    for(Node node in graph!.nodes){
+    for(Node node in ProjectRepo.project.graph!.nodes){
       final distance = sqrt(pow(node.offset.dx - pos.dx, 2) + pow(node.offset.dy - pos.dy, 2));
       if(distance <= node.radius){
         selectedNode = node;
@@ -31,6 +29,23 @@ class ViewerBloc extends Cubit<ViewerStates>{
     }
     emit(ViewerChangeSelectedNodeState());
   }
+
+  @override
+  Future<void> close() {
+    if(ProjectRepo.project.graph !=null){
+      for(Node node in ProjectRepo.project.graph!.nodes){
+        node.isSelected = false;
+      }
+
+      for(Edge edge in ProjectRepo.project.graph!.edges){
+        edge.isSelected = false;
+      }
+
+    }
+
+    return super.close();
+  }
+
 
   void handleSelection(Offset worldPos) {
     selectNode(worldPos);
@@ -44,10 +59,10 @@ class ViewerBloc extends Cubit<ViewerStates>{
   }
 
   void findSelectedEdge(Offset worldPos) {
-    if(graph == null)return;
+    if(ProjectRepo.project.graph == null)return;
     selectedEdge = null;
 
-    for (final edge in graph!.edges) {
+    for (final edge in ProjectRepo.project.graph!.edges) {
       final a = edge.a.offset;
       final b = edge.b.offset;
 

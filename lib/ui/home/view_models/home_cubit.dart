@@ -55,4 +55,14 @@ class HomeCubit extends Cubit<HomeStates>{
       emit(HomeDeleteProjectErrorState());
     }
   }
+
+
+  void search(String name){
+    if(name.isEmpty){
+      projects = HomeRepo.projects;
+    }else {
+      projects = HomeRepo.projects.where((e) => e.projectName.toLowerCase().contains(name)).toList();
+    }
+    emit(HomeSearchState());
+  }
 }

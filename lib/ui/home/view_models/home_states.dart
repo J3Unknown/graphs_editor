@@ -13,3 +13,5 @@ final class HomeCreateProjectErrorState extends HomeStates{}
 final class HomeDeleteProjectLoadingState extends HomeStates{}
 final class HomeDeleteProjectSuccessState extends HomeStates{}
 final class HomeDeleteProjectErrorState extends HomeStates{}
+
+final class HomeSearchState extends HomeStates{}

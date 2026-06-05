@@ -7,6 +7,7 @@ import 'package:graphs_editor/ui/core/widgets/default_text_field.dart';
 import 'package:graphs_editor/ui/home/view_models/home_cubit.dart';
 import 'package:graphs_editor/ui/home/view_models/home_states.dart';
 import 'package:graphs_editor/utils/colors_manager.dart';
+import 'package:graphs_editor/utils/constants_manager.dart';
 import 'package:graphs_editor/utils/routes_manager.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -19,11 +20,13 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   late TextEditingController searchController;
   late HomeCubit cubit;
+  late Debouncer debouncer;
 
   @override
   void initState() {
     super.initState();
     searchController = TextEditingController();
+    debouncer = Debouncer(delay: Duration(milliseconds: 300));
     cubit = HomeCubit.get(context);
     cubit.retrieveProjects();
   }
@@ -54,6 +57,9 @@ class _HomeScreenState extends State<HomeScreen> {
                 controller: searchController,
                 hint: 'Search in your projects',
                 prefixIcon: Icons.search,
+                onChanged: (value) {
+                  debouncer.call(() => cubit.search(searchController.text));
+                },
               ),
             ],
           ),

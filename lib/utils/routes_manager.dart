@@ -1,7 +1,8 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:graphs_editor/data/models/project/project.dart';
-import 'package:graphs_editor/ui/editor/view_models/editor_cubit.dart';
+import 'package:graphs_editor/ui/editor/view_models/editor/editor_cubit.dart';
+import 'package:graphs_editor/ui/editor/view_models/graph/graph_cubit.dart';
 import 'package:graphs_editor/ui/editor/widgets/editor_screen.dart';
 import 'package:graphs_editor/ui/home/view_models/home_cubit.dart';
 import 'package:graphs_editor/ui/home/widgets/home_screen.dart';
@@ -29,6 +30,7 @@ class RoutesManager {
             providers: [
               BlocProvider(create:(context) => ViewerBloc()),
               BlocProvider(create:(context) => EditorCubit()),
+              BlocProvider(create:(context) => GraphCubit()),
             ] , 
             child: EditorScreen(project: project)
           );

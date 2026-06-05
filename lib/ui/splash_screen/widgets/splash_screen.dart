@@ -16,7 +16,7 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   void initState() {
     super.initState();
-    Future.delayed(Duration(milliseconds: 500), () => GoRouter.of(context).go(RoutesManager.home),);
+      Future.delayed(Duration(milliseconds: 500), () => GoRouter.of(context).go(RoutesManager.home),);
   }
 
   @override
